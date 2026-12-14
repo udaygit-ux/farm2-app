@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: farm2-api
+    runtime: docker
+    plan: starter
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: farm2-postgres
+          property: connectionString
+      - key: FARM_FRONTEND_ORIGIN
+        value: https://product-landing-page-27cad9.netlify.app
+
+databases:
+  - name: farm2-postgres
+    databaseName: farm2
+    user: farmapp
+    plan: basic-256mb
+    region: singapore
+    postgresMajorVersion: "17"
+    ipAllowList: []
